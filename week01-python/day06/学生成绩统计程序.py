@@ -16,46 +16,51 @@ students = []
 
 def main():
     while True:
-        m = int(input(
-            "添加学生请按 1\n" \
-            "删除学生请按 2\n" \
-            "查询学生请按 3\n" \
-            "修改成绩请按 4\n" \
-            "计算平均分请按 5\n" \
-            "获取排序结果请按 6\n"\
-            "获取当前学生成绩统计表请按 7\n"\
-            "退出请按 8\n"))
-        match m:
-            case 1:
-                add_student()
-                # main()
-            case 2:
-                delete_student()
-                # main()
-            case 3:
-                search_student()
-                # main()
-            case 4:
-                change_scores()
-                # main()
-            case 5:
-                calculate_average()
-                # main()
-            case 6:
-                gain_sort()
-                # main()
-            case 7:
-                show_table()
-                # main()
-            case 8:
-                return
-            case _:
-                print("请根据提示内容进行输入！")
+        try:
+            m = int(input(
+                "添加学生请按 1\n" \
+                "删除学生请按 2\n" \
+                "查询学生请按 3\n" \
+                "修改成绩请按 4\n" \
+                "计算平均分请按 5\n" \
+                "获取排序结果请按 6\n"\
+                "获取当前学生成绩统计表请按 7\n"\
+                "退出请按 8\n"))
+        except ValueError:
+            print("请按要求输入数字（1-8）")
+        else:
+            match m:
+                case 1:
+                    add_student()
+                    # main()
+                case 2:
+                    delete_student()
+                    # main()
+                case 3:
+                    search_student()
+                    # main()
+                case 4:
+                    change_scores()
+                    # main()
+                case 5:
+                    calculate_average()
+                    # main()
+                case 6:
+                    gain_sort()
+                    # main()
+                case 7:
+                    show_table()
+                    # main()
+                case 8:
+                    return
+                case _:
+                    print("请根据提示内容进行输入！")
 
-def check_score(score,subject):
+
+
+def check_score(subject):
     while True:
-        if score < 0 or score > 100:
-            print("成绩范围是0-100，请重新输入成绩！")
+        try:
             match subject:
                 case "chinese":
                     score = int(input("请输入学生的语文成绩： "))
@@ -63,8 +68,13 @@ def check_score(score,subject):
                     score = int(input("请输入学生的数学成绩： "))
                 case "english":
                     score = int(input("请输入学生的英语成绩： "))
+        except ValueError:
+            print("请按照要求输入数字(0-100)")
         else:
-            return score
+            if score < 0 or score > 100:
+                print("成绩范围是0-100，请重新输入成绩！")
+            else:
+                return score
         
 """
 已经写了check_score来简化以下三个函数，避免重复编码                
@@ -99,12 +109,14 @@ def add_student():
         if students[i]["name"] == name:
             print("该学生已存在，添加无效！")
             return
-    chinese_score = int(input("请输入学生的语文成绩： "))
-    chinese_score = check_score(chinese_score,"chinese")
-    math_score = int(input("请输入学生的数学成绩： "))
-    math_score = check_score(math_score,"math")
-    english_score = int(input("请输入学生的英语成绩： "))
-    english_score = check_score(english_score,"english")
+
+    # chinese_score = int(input("请输入学生的语文成绩： "))
+    chinese_score = check_score("chinese")
+    # math_score = int(input("请输入学生的数学成绩： "))
+    math_score = check_score("math")
+    # english_score = int(input("请输入学生的英语成绩： "))
+    english_score = check_score("english")
+
     total_score = chinese_score + math_score + english_score
 
     student = {
@@ -153,12 +165,18 @@ def change_scores():
 
     for i in range(len(students)):
         if students[i]["name"] == name:
-            students[i]["chinese_score"] = int(input("请输入该生的语文成绩：")) 
-            students[i]["chinese_score"] = check_score(students[i]["chinese_score"],"chinese")
-            students[i]["math_score"] = int(input("请输入该生的数学成绩：")) 
-            students[i]["math_score"] = check_score(students[i]["math_score"],"math")
-            students[i]["english_score"] = int(input("请输入该生的英语成绩：")) 
-            students[i]["english_score"] = check_score(students[i]["english_score"],"english")
+            # 三科成绩都验证完成后，再统一修改学生信息
+            chinese = check_score("chinese")
+            math = check_score("math")
+            english = check_score("english")
+
+            # students[i]["chinese_score"] = int(input("请输入该生的语文成绩：")) 
+            students[i]["chinese_score"] = chinese
+            # students[i]["math_score"] = int(input("请输入该生的数学成绩：")) 
+            students[i]["math_score"] = math
+            # students[i]["english_score"] = int(input("请输入该生的英语成绩：")) 
+            students[i]["english_score"] = english 
+            
             students[i]["total_score"] =  students[i]["chinese_score"] + students[i]["math_score"] + students[i]["english_score"]
             print("修改成功！")
             print("姓名\t语文\t数学\t英语\t总分\t")

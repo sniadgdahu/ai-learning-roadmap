@@ -1,0 +1,24 @@
+"""
+可以使用mypy meow.py来在meow文件中运行mypy工具，检查是否有错误，
+但是这并不代表在python中运行meow文件
+"""
+#这里的:int只是为了强调n是int类型，但是程序不会强制执行
+#用->来给函数声明一个函数的返回值类型
+def meow(n:int) -> None:
+#用三重引号进行的注释可以被导出为文档，
+# 以下是一个示例，对于代码文档的示例
+    """
+    Meow n times.
+    :param n: Number of times to meow
+    :type n: int
+    :raise TypeError: if n is not an int
+    :return: A string of n meows,one per line
+    :rtype : str
+    """
+
+    for _ in range(n):
+        print("meow~")
+
+
+number:int = int(input("Number: "))
+meow(number)
